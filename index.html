@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jazbify – krátke príbehy, veľké myšlienky</title>
+<meta name="description" content="Jazbify – krátke audio príbehy a zhrnutia kníh na 15 minút. Prvá séria: Obchod. Zatiaľ zadarmo.">
+<meta property="og:title" content="Jazbify – 15 minút, po ktorých predávaš inak">
+<meta property="og:description" content="Krátke audio príbehy a zhrnutia kníh. Prvá séria: Obchod. Zatiaľ zadarmo.">
+<link rel="icon" type="image/png" href="https://jazbec.sk/badger.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#023047;color:#fff;font-family:Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Outfit,sans-serif;margin:0}
+a{color:#FFB703}a:hover{color:#FB8500}
+p{margin:0}
+.w{max-width:1200px;margin:0 auto;padding:0 32px}
+.eye{font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#FFB703}
+.lead{font-size:19px;line-height:1.6;color:#CFE6F2}
+.muted{color:#CFE6F2}
+.btn{display:inline-block;background:#FFB703;color:#023047;font-weight:700;font-size:16px;text-decoration:none;padding:16px 28px;border-radius:10px}
+.btn:hover{background:#FB8500;color:#023047}
+.btn2{display:inline-block;color:#fff;font-weight:600;font-size:16px;text-decoration:none;padding:16px 28px;border-radius:10px;border:1.5px solid #3D6A85}
+.btn2:hover{color:#fff;border-color:#8ECAE6}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;padding-bottom:24px}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.logo img{width:36px;height:36px;object-fit:contain}
+.logo span{font-family:Outfit,sans-serif;font-weight:700;font-size:20px;letter-spacing:.18em}
+nav{display:flex;align-items:center;gap:28px}
+nav .links a{color:#CFE6F2;text-decoration:none;font-size:15px;margin-left:28px}
+.ghost{color:#FFB703;font-weight:600;font-size:15px;text-decoration:none;padding:12px 20px;border:1.5px solid #FFB703;border-radius:10px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:56px;padding-top:56px;padding-bottom:96px}
+.hero .txt{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px}
+h1{font-size:60px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+h1 em{font-style:normal;color:#8ECAE6}
+h2{font-size:42px;line-height:1.1;font-weight:700}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.note{font-size:14px;color:#8ECAE6}
+.phones{flex:1 1 440px;min-width:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:20px}
+.ph{background:#01263A;border:6px solid #0B3D57;border-radius:30px;padding:22px 16px;display:flex;flex-direction:column;gap:12px}
+.ph1{width:220px;height:460px}
+.ph2{width:230px;height:492px;align-items:center;gap:14px;margin-bottom:32px}
+.ep{background:#0B3D57;border-radius:12px;padding:12px}
+.ep small{display:block;font-size:10px;color:#8ECAE6;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.ep b{font-size:13px;line-height:1.3;font-weight:600}
+.cover{width:170px;height:170px;border-radius:18px;background:#FFB703;color:#023047;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.cover small{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.cover b{font-family:Outfit,sans-serif;font-size:22px;font-weight:800;line-height:1.1}
+.bar{align-self:stretch;height:4px;border-radius:2px;background:#0B3D57}
+.bar i{display:block;width:38%;height:4px;background:#FFB703;border-radius:2px}
+.ctrl{display:flex;align-items:center;gap:22px}
+.play{width:56px;height:56px;border-radius:50%;background:#FFB703;display:flex;align-items:center;justify-content:center}
+.sec{padding-top:96px;padding-bottom:96px}
+.light{background:#F4F9FC;color:#023047}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:40px}
+.card{border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:16px}
+.card h3{font-size:26px}
+.card p{font-size:17px;line-height:1.6}
+.ic{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.split{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.split>div{flex:1 1 440px;min-width:0}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.topics div{background:#0B3D57;border-radius:14px;padding:20px 22px;font-size:17px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;margin-top:48px}
+.steps .n{font-family:Outfit,sans-serif;font-size:44px;font-weight:800;color:#FFB703}
+.steps h3{font-size:22px;margin:12px 0}
+.steps p{font-size:16px;line-height:1.6;color:#CFE6F2}
+.cta{background:#FFB703;color:#023047;border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:18px}
+.cta h3{font-size:28px;line-height:1.2}
+.cta .btn{background:#023047;color:#fff;text-align:center}
+footer{border-top:1px solid #0B3D57}
+footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:32px;padding-bottom:32px;font-size:14px;color:#8ECAE6}
+footer a{color:#8ECAE6;margin-left:20px}
+@media(max-width:760px){h1{font-size:40px}h2{font-size:30px}nav .links{display:none}.w{padding:0 20px}.sec{padding-top:64px;padding-bottom:64px}.topics{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="logo" href="#top"><img src="https://jazbec.sk/badger.png" alt=""><span>JAZBIFY</span></a>
+<nav><span class="links"><a href="#formaty">Čo je Jazbify</a><a href="#obchod">Séria Obchod</a><a href="#ako">Ako to funguje</a></span>
+<a class="ghost" href="mailto:marian@jazbec.sk?subject=Jazbify%20%E2%80%93%20chcem%20pr%C3%ADstup">Chcem prístup</a></nav>
+</div></header>
+
+<section id="top" class="w hero">
+<div class="txt">
+<div class="eye">Krátke príbehy. Veľké myšlienky.</div>
+<h1>15 minút, po ktorých <em>predávaš inak.</em></h1>
+<p class="lead">Jazbify sú krátke audio príbehy a zhrnutia kníh. Začíname obchodom – vyjednávanie, forecast, discovery, vedenie tímu. Počúvaj v aute, čítaj medzi stretnutiami.</p>
+<div class="ctas"><a class="btn" href="mailto:marian@jazbec.sk?subject=Jazbify%20%E2%80%93%20chcem%20vysk%C3%BA%C5%A1a%C5%A5">Vyskúšať zadarmo</a><a class="btn2" href="#ako">Ako to funguje</a></div>
+<div class="note">Zatiaľ zadarmo · iOS a Android čoskoro</div>
+</div>
+<div class="phones" aria-hidden="true">
+<div class="ph ph1">
+<div style="font-family:Outfit,sans-serif;font-size:18px;font-weight:700">Pre teba</div>
+<div class="eye" style="font-size:11px">Séria Obchod</div>
+<div class="ep"><small>Príbeh · 14 min</small><b>47 obchodov 31. decembra</b></div>
+<div class="ep"><small>Príbeh · 12 min</small><b>Kto prvý povie cenu</b></div>
+<div class="ep"><small>Zhrnutie knihy · 15 min</small><b>Discovery: menej hovoriť, viac sa pýtať</b></div>
+<div class="ep"><small>Príbeh · 13 min</small><b>„Pošlite nám ponuku“</b></div>
+</div>
+<div class="ph ph2">
+<img src="https://jazbec.sk/badger.png" alt="" style="width:28px;height:28px;object-fit:contain">
+<div class="cover"><small>Príbeh</small><b>47 obchodov 31. decembra</b></div>
+<div style="align-self:stretch"><div style="font-size:14px;font-weight:600">47 obchodov 31. decembra</div><div style="font-size:12px;color:#8ECAE6;margin-top:4px">Séria Obchod · 14 min</div></div>
+<div class="bar"><i></i></div>
+<div style="align-self:stretch;display:flex;justify-content:space-between;font-size:10px;color:#8ECAE6"><span>5:12</span><span>-8:48</span></div>
+<div class="ctrl">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CFE6F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+<div class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#023047"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></div>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CFE6F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+</div>
+<div style="font-size:10px;letter-spacing:.2em;color:#8ECAE6;margin-top:auto">AUDIO · TEXT</div>
+</div>
+</div>
+</section>
+
+<section id="formaty" class="light"><div class="w sec">
+<div class="eye" style="color:#219EBC">Dva formáty</div>
+<h2 style="margin-top:12px;max-width:720px">Dobrý príbeh si zapamätáš. Poučku nie.</h2>
+<div class="cards">
+<div class="card" style="background:#023047;color:#fff">
+<div class="ic" style="background:#FFB703"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#023047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg></div>
+<h3>Príbehy</h3>
+<p style="color:#CFE6F2">Bežná pracovná situácia, ktorá sa nečakane zvrtne. Na konci zistíš, aký princíp za ňou stojí – a už ho budeš vidieť všade.</p>
+<p style="font-size:15px;color:#8ECAE6;font-style:italic">Napríklad: obchodník, ktorému sa 47 obchodov „uzavrie“ 31. decembra.</p>
+</div>
+<div class="card" style="background:#fff;border:1.5px solid #D6E8F1">
+<div class="ic" style="background:#8ECAE6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#023047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></div>
+<h3>Zhrnutia kníh</h3>
+<p style="color:#3D5A6C">To podstatné z kníh o obchode, vedení a raste firmy – za 15 minút. Ako audio aj text, aby si mohol prepínať podľa situácie.</p>
+<p style="font-size:15px;color:#1B7F99;font-style:italic">Jedna kniha, jedna myšlienka, ktorú zajtra použiješ.</p>
+</div>
+</div>
+</div></section>
+
+<section id="obchod" class="w sec split">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="eye">Prvá séria</div>
+<h2>Obchod. Tam to bolí najviac.</h2>
+<p class="lead" style="font-size:18px">Témy, ktoré poznáš z každej porady o pipeline. Napísané z praxe 20 rokov v B2B predaji, nie z učebnice.</p>
+<p class="note" style="font-size:15px">Ďalej pribudnú: peniaze, vedenie ľudí, osobný rozvoj, technológie.</p>
+</div>
+<div class="topics"><div>Discovery a dobré otázky</div><div>Forecast a pipeline</div><div>Vyjednávanie a cena</div><div>Námietky a „pošlite ponuku“</div><div>Vedenie obchodného tímu</div><div>GTM a vstup na trh</div></div>
+</section>
+
+<section id="ako" style="background:#0B3D57"><div class="w sec">
+<h2>Ako to funguje</h2>
+<div class="steps">
+<div><div class="n">1</div><h3>Vyber si, v čom sa chceš zlepšiť</h3><p>Pri registrácii si zvolíš oblasti, jazyk (SK/EN) a či radšej počúvaš alebo čítaš.</p></div>
+<div><div class="n">2</div><h3>15 minút, kedy sa ti to hodí</h3><p>V aute, na prechádzke alebo medzi stretnutiami. Pokračuješ tam, kde si skončil.</p></div>
+<div><div class="n">3</div><h3>Jedna myšlienka do praxe</h3><p>Každý príbeh aj zhrnutie končí jednou vecou, ktorú môžeš skúsiť hneď na najbližšom stretnutí.</p></div>
+</div>
+</div></section>
+
+<section class="w sec split">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div class="eye">Prečo jazvec</div>
+<h2 style="font-size:36px;line-height:1.15">Jazbec je po slovinsky jazvec. Kope, kým nenájde podstatu.</h2>
+<p class="muted" style="font-size:17px;line-height:1.6">Jazbify založil <a href="https://jazbec.sk">Marián Jazbec</a> – 20+ rokov v B2B obchode, ako CRO aj člen vedenia. Jazbify robí z toho, čo sa naučil, krátke príbehy, ktoré si zapamätáš.</p>
+</div>
+<div class="cta">
+<h3>Buď medzi prvými poslucháčmi</h3>
+<p style="font-size:16px;line-height:1.6">Zatiaľ je všetko zadarmo. Napíš nám a prvá séria Obchod ti príde medzi prvými.</p>
+<a class="btn" href="mailto:marian@jazbec.sk?subject=Jazbify%20%E2%80%93%20chcem%20vysk%C3%BA%C5%A1a%C5%A5">Vyskúšať zadarmo</a>
+</div>
+</section>
+
+<footer><div class="w">
+<span>© 2026 JAZBEC s.r.o.</span>
+<span><a href="https://jazbec.sk">jazbec.sk</a><a href="mailto:marian@jazbec.sk">marian@jazbec.sk</a></span>
+</div></footer>
+</body>
+</html>
