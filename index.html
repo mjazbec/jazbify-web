@@ -171,5 +171,75 @@ footer a{color:#8ECAE6;margin-left:20px}
 <span>© 2026 JAZBEC s.r.o.</span>
 <span><a href="/ochrana-sukromia/">Ochrana súkromia</a><a href="https://jazbec.sk">jazbec.sk</a><a href="mailto:marian@jazbec.sk">marian@jazbec.sk</a></span>
 </div></footer>
+<!-- motion v1 -->
+<style>
+@media (prefers-reduced-motion: no-preference){
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.lift{transition:transform .25s ease,box-shadow .25s ease}
+.lift:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(0,0,0,.22)}
+a.btnfx{transition:transform .2s ease,filter .2s ease}
+a.btnfx:hover{transform:translateY(-2px) scale(1.03);filter:brightness(1.06)}
+@keyframes jzfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.float{animation:jzfloat 6s ease-in-out infinite}
+.float2{animation:jzfloat 7s ease-in-out 1.2s infinite}
+@keyframes jzbar{0%{width:8%}100%{width:92%}}
+.barfx{animation:jzbar 14s linear infinite}
+@keyframes jzpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,183,3,.55)}70%{box-shadow:0 0 0 14px rgba(255,183,3,0)}}
+.pulse{animation:jzpulse 2.4s ease-out infinite}
+@keyframes jzwig{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.logofx:hover img{animation:jzwig .5s ease-in-out 2}
+}
+</style>
+<script>
+(function(){
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=[];
+document.querySelectorAll('section').forEach(function(s){
+  var t=[].slice.call(s.children);
+  if(t.length===1&&t[0].children.length>1)t=[].slice.call(t[0].children);
+  t.forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=Math.min(i,6)*90+'ms';els.push(el);});
+});
+document.querySelectorAll('[style*="display: grid"],[style*="display:grid"],.cards,.topics,.steps').forEach(function(g){
+  [].slice.call(g.children).forEach(function(el,i){
+    if(!el.classList.contains('rv')){el.classList.add('rv');els.push(el);}
+    el.style.transitionDelay=Math.min(i,8)*80+'ms';
+    var st=el.getAttribute('style')||'';
+    if(el.classList.contains('card')||/border-radius/.test(st)||el.parentNode.classList.contains('topics'))el.classList.add('lift');
+  });
+});
+document.querySelectorAll('a').forEach(function(a){
+  var st=a.getAttribute('style')||'';
+  if(a.classList.contains('btn')||a.classList.contains('btn2')||a.classList.contains('ghost')||/padding/.test(st)&&/border-radius/.test(st))a.classList.add('btnfx');
+});
+var logo=document.querySelector('header a');if(logo)logo.classList.add('logofx');
+var p1=document.querySelector('.ph1'),p2=document.querySelector('.ph2');
+if(p1)p1.classList.add('float');if(p2)p2.classList.add('float2');
+var bar=document.querySelector('.bar i');if(bar)bar.classList.add('barfx');
+var play=document.querySelector('.play');if(play)play.classList.add('pulse');
+var nums=[];
+document.querySelectorAll('section div,section span,section p,section strong,section b').forEach(function(el){
+  if(el.children.length)return;
+  var m=(el.textContent||'').trim().match(/^(\d{1,3})(\+?)(\s.*)?$/);
+  if(!m)return;
+  var fs=parseFloat(getComputedStyle(el).fontSize);
+  if(fs<26)return;
+  el.dataset.n=m[1];el.dataset.rest=m[2]+(m[3]||'');nums.push(el);
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');io.unobserve(e.target);
+});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+els.forEach(function(el){io.observe(el);});
+var io2=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;io2.unobserve(e.target);
+  var el=e.target,n=+el.dataset.n,t0=null;
+  function step(ts){if(!t0)t0=ts;var k=Math.min((ts-t0)/1200,1);k=1-Math.pow(1-k,3);
+    el.textContent=Math.round(n*k)+el.dataset.rest;if(k<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+});},{threshold:.6});
+nums.forEach(function(el){io2.observe(el);});
+})();
+</script>
 </body>
 </html>
