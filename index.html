@@ -80,7 +80,7 @@ footer a{color:#8ECAE6;margin-left:20px}
 <header><div class="w">
 <a class="logo" href="#top"><img src="https://jazbec.sk/badger.png" alt=""><span>JAZBIFY</span></a>
 <nav><span class="links"><a href="#formaty">Čo je JAZBIFY</a><a href="#obchod">Séria Obchod</a><a href="#ako">Ako to funguje</a></span>
-<a class="ghost" href="mailto:marian@jazbec.sk?subject=JAZBIFY%20%E2%80%93%20chcem%20pr%C3%ADstup">Chcem prístup</a></nav>
+<a class="ghost" href="#waitlist">Chcem prístup</a></nav>
 </div></header>
 
 <section id="top" class="w hero">
@@ -88,7 +88,7 @@ footer a{color:#8ECAE6;margin-left:20px}
 <div class="eye">Krátke príbehy. Veľké myšlienky.</div>
 <h1>15 minút, po ktorých <em>predávaš inak.</em></h1>
 <p class="lead">JAZBIFY sú krátke audio príbehy a zhrnutia kníh. Začíname obchodom – vyjednávanie, forecast, discovery, vedenie tímu. Počúvaj v aute, čítaj medzi stretnutiami.</p>
-<div class="ctas"><a class="btn" href="mailto:marian@jazbec.sk?subject=JAZBIFY%20%E2%80%93%20chcem%20vysk%C3%BA%C5%A1a%C5%A5">Vyskúšať zadarmo</a><a class="btn2" href="#ako">Ako to funguje</a></div>
+<div class="ctas"><a class="btn" href="#waitlist">Vyskúšať zadarmo</a><a class="btn2" href="#ako">Ako to funguje</a></div>
 <div class="note">Zatiaľ zadarmo · iOS a Android čoskoro</div>
 </div>
 <div class="phones" aria-hidden="true">
@@ -160,11 +160,20 @@ footer a{color:#8ECAE6;margin-left:20px}
 <h2 style="font-size:36px;line-height:1.15">Jazbec je po slovinsky jazvec. Kope, kým nenájde podstatu.</h2>
 <p class="muted" style="font-size:17px;line-height:1.6">JAZBIFY založil <a href="https://jazbec.sk">Marián Jazbec</a> – 20+ rokov v B2B obchode, ako CRO aj člen vedenia. JAZBIFY robí z toho, čo sa naučil, krátke príbehy, ktoré si zapamätáš.</p>
 </div>
-<div class="cta">
+<div class="cta" id="waitlist">
 <h3>Buď medzi prvými poslucháčmi</h3>
-<p style="font-size:16px;line-height:1.6">Zatiaľ je všetko zadarmo. Napíš nám a prvá séria Obchod ti príde medzi prvými.</p>
-<a class="btn" href="mailto:marian@jazbec.sk?subject=JAZBIFY%20%E2%80%93%20chcem%20vysk%C3%BA%C5%A1a%C5%A5">Vyskúšať zadarmo</a>
+<p style="font-size:16px;line-height:1.6">Zatiaľ je všetko zadarmo. Nechaj nám e-mail a prvá séria Obchod ti príde medzi prvými.</p>
+<form id="wl" style="display:flex;flex-wrap:wrap;gap:10px">
+<label for="wlmail" style="position:absolute;left:-9999px">E-mail</label>
+<input id="wlmail" type="email" required placeholder="tvoj@email.sk" style="flex:1 1 220px;min-width:0;padding:15px 16px;border-radius:10px;border:2px solid #023047;font-size:16px;font-family:inherit">
+<button type="submit" class="btn" style="border:0;cursor:pointer;font-family:inherit">Pridať sa</button>
+</form>
+<p id="wlok" style="display:none;font-weight:600;font-size:16px">Ďakujeme! Ozveme sa, keď bude prvá séria pripravená.</p>
+<p style="font-size:13px;opacity:.8">E-mail použijeme len na informáciu o spustení. <a href="/ochrana-sukromia/" style="color:#023047">Ochrana súkromia</a></p>
 </div>
+<script>
+document.getElementById('wl').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('wlmail').value;var d=new FormData();d.append('entry.798746021',v);fetch('https://docs.google.com/forms/d/e/1FAIpQLSei1PMRZmkczukPG6kQxZOcShALBWlT8toUgT0DiZ-N-38EhQ/formResponse',{method:'POST',mode:'no-cors',body:d}).finally(function(){document.getElementById('wl').style.display='none';document.getElementById('wlok').style.display='block';});});
+</script>
 </section>
 
 <footer><div class="w">
