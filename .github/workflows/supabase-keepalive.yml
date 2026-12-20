@@ -1,0 +1,14 @@
+name: Supabase keep-alive
+# Raz denne precita 1 riadok, aby sa projekt JazbifyProd na bezplatnom plane neuspal.
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -fsS "https://cnfurweetxmnjztdjnix.supabase.co/rest/v1/categories?select=*&limit=1" \
+            -H "apikey: sb_publishable_iFO495p3nS94IlgUjIP36Q_aZi_e9n0" -o /dev/null -w "%{http_code}\n"
