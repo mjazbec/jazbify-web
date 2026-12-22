@@ -1,14 +1,25 @@
 name: Supabase keep-alive
-# Raz denne precita 1 riadok, aby sa projekt JazbifyProd na bezplatnom plane neuspal.
+# 2x denne precita data z viacerych tabuliek, aby sa projekt JazbifyProd na bezplatnom plane neuspal.
 on:
   schedule:
     - cron: '17 6 * * *'
+    - cron: '47 18 * * *'
   workflow_dispatch:
 jobs:
   ping:
     runs-on: ubuntu-latest
+    env:
+      URL: https://cnfurweetxmnjztdjnix.supabase.co
+      KEY: sb_publishable_iFO495p3nS94IlgUjIP36Q_aZi_e9n0
     steps:
-      - name: Ping Supabase
+      - name: Ping Supabase (REST, Auth, Storage)
         run: |
-          curl -fsS "https://cnfurweetxmnjztdjnix.supabase.co/rest/v1/categories?select=*&limit=1" \
-            -H "apikey: sb_publishable_iFO495p3nS94IlgUjIP36Q_aZi_e9n0" -o /dev/null -w "%{http_code}\n"
+          for t in categories books book_listens user_profiles subscriptions; do
+            for i in 1 2 3; do
+              code=$(curl -sS -o /dev/null -w "%{http_code}" "$URL/rest/v1/$t?select=*&limit=5" -H "apikey: $KEY" -H "Prefer: count=exact")
+              echo "$t #$i -> $code"
+            done
+          done
+          curl -sS -o /dev/null -w "auth -> %{http_code}\n" "$URL/auth/v1/settings" -H "apikey: $KEY"
+          curl -sS -o /dev/null -w "storage -> %{http_code}\n" "$URL/storage/v1/bucket" -H "apikey: $KEY"
+          curl -fsS -o /dev/null "$URL/rest/v1/categories?select=*&limit=1" -H "apikey: $KEY"
